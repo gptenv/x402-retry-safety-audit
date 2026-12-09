@@ -2,7 +2,7 @@
 
 Find duplicate settlements and ambiguous timeout retries in a supplied x402 call trace.
 
-**Paid endpoint:** `POST /v1/audit` — 0.04 USDC on Base through x402.
+**Paid endpoint (paused):** `POST /v1/audit` — 0.04 USDC on Base through x402. This route currently returns HTTP 503 until a safe Base payout address is configured.
 **Free example:** `GET /example` · **Health:** `GET /health` · **OpenAPI:** `GET /openapi.json` · **x402 discovery:** `GET /.well-known/x402`
 
 Hashes and statuses are analyzed as supplied and are not independently checked against a chain or facilitator.
@@ -13,7 +13,7 @@ Hashes and statuses are analyzed as supplied and are not independently checked a
 curl -sS https://x402-retry-safety-audit.defcronyke.workers.dev/example
 ```
 
-An unsigned request to the paid route returns the x402 quote without charging. Use a funded wallet only after reviewing the amount, network and recipient shown in the response.
+The paid route currently fails closed with HTTP 503 while the payout address is being rotated. Do not send a payment until the endpoint is re-enabled and its quote shows the reviewed recipient.
 
 ## Development
 
